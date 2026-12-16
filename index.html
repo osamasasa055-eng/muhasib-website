@@ -299,6 +299,12 @@ html[dir=ltr] .feed b{margin-left:auto;margin-right:0}
 #gBtn{display:flex;justify-content:center;margin:20px 0 8px;min-height:44px}
 .g-close{margin-top:14px}
 @media(max-width:640px){.auth-box{margin-inline-start:4px}.auth-user span{display:none}.auth-btn{padding:7px 10px;font-size:.85rem}}
+
+.g-btn{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 16px;background:#fff;color:#1f1f1f;border:1px solid #dadce0;border-radius:999px;font:600 14px/1 Roboto,Arial,sans-serif;cursor:pointer;white-space:nowrap;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:box-shadow .2s,background .2s}
+.g-btn:hover{background:#f8f9fa;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.g-btn svg{width:20px;height:20px;flex:none}
+.g-btn .g-short{display:none}
+@media(max-width:640px){.g-btn{height:40px;padding:0 12px;gap:7px;font-size:13px}.g-btn .g-full{display:none}.g-btn .g-short{display:inline}.auth-box{margin-inline-start:6px}}
 </style>
 <script>try{var _t=localStorage.getItem('muhasib-theme'),_l=localStorage.getItem('muhasib-lang');if(_t==='light')document.documentElement.classList.add('light');if(_l==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}}catch(e){}</script></head>
 <body>
@@ -673,13 +679,13 @@ const DL={app:'aHR0cHM6Ly9naXRodWIuY29tL29zYW1hc2FzYTA1NS1lbmcvbXVoYXNpYi13ZWJza
 let pending=null;
 const $=id=>document.getElementById(id);
 const lang=()=>document.documentElement.lang==='en'?'en':'ar';
-const T={ar:{login:'تسجيل Google',logout:'خروج',title:'سجّل باستخدام Google قبل التنزيل',body:'لحماية روابط التنزيل ومعرفة عملائنا، سجّل دخولك بحساب Google وسيبدأ التنزيل مباشرة بعد التسجيل.',cancel:'إلغاء',fail:'تعذّر تسجيل Google. تحقق من الإنترنت وحاول مجددًا، أو راسلنا واتساب.'},
+const T={ar:{login:'تسجيل الدخول باستخدام Google',logout:'خروج',title:'سجّل باستخدام Google قبل التنزيل',body:'لحماية روابط التنزيل ومعرفة عملائنا، سجّل دخولك بحساب Google وسيبدأ التنزيل مباشرة بعد التسجيل.',cancel:'إلغاء',fail:'تعذّر تسجيل Google. تحقق من الإنترنت وحاول مجددًا، أو راسلنا واتساب.'},
 en:{login:'Sign in with Google',logout:'Sign out',title:'Sign in with Google before downloading',body:'To protect download links and know our customers, sign in with Google and your download will start right after.',cancel:'Cancel',fail:'Google sign-in failed. Check your connection and try again, or message us on WhatsApp.'}};
 function user(){try{return JSON.parse(localStorage.getItem('muhasib_google_user')||'null')}catch(e){return null}}
 function render(){const u=user(),b=$('authBox');if(!b)return;
  if(u){b.innerHTML='<div class="auth-user">'+(u.picture?'<img src="'+u.picture+'" alt="">':'')+'<span>'+(u.name||u.email||'')+'</span></div><button class="auth-btn" id="gOut">'+T[lang()].logout+'</button>';
   $('gOut').onclick=()=>{localStorage.removeItem('muhasib_google_user');if(window.google)google.accounts.id.disableAutoSelect();render()};}
- else{b.innerHTML='<button class="auth-btn" id="gIn">G · '+T[lang()].login+'</button>';$('gIn').onclick=()=>openModal(null);}}
+ else{b.innerHTML='<button class="g-btn" id="gIn" aria-label="'+T[lang()].login+'"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="g-full">'+T[lang()].login+'</span><span class="g-short">Google</span></button>';$('gIn').onclick=()=>openModal(null);}}
 function texts(){const t=T[lang()];document.querySelector('.g-card h3').textContent=t.title;document.querySelector('.g-card p').textContent=t.body;$('gClose').textContent=t.cancel;render()}
 function openModal(which){pending=which;texts();$('gModal').classList.add('open');initGIS()}
 function closeModal(){$('gModal').classList.remove('open')}
