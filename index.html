@@ -24,13 +24,13 @@ section{padding:58px 0}h2{font-size:clamp(30px,4.5vw,44px);margin:0 0 10px;text-
 details{background:rgba(16,42,66,.72);border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin-bottom:12px}summary{font-weight:900;cursor:pointer;font-size:18px}details p{color:var(--muted);margin:8px 0 0}
 .download{background:linear-gradient(135deg,#123a2a,#102a42);border:1px solid #2b6b4d;border-radius:28px;padding:40px 26px;text-align:center}
 footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-align:center}
-@media(max-width:640px){.hero{padding-top:48px}nav .links{display:none}}
+@media(max-width:640px){.hero{padding-top:48px}nav{gap:10px}nav .links{margin-inline-start:0;font-size:14px;gap:12px}}
 </style>
 </head>
 <body>
 <header><div class="wrap"><nav>
 <a class="brand" href="#"><img src="icon.png" alt="محاسب">محاسب ERP</a>
-<div class="links"><a href="#features">المميزات</a><a href="#sections">الأقسام</a><a href="#pricing">الباقات</a><a href="#license">الترخيص</a><a href="#faq">الأسئلة الشائعة</a><a href="#download">التنزيل</a></div>
+<div class="links"><a href="#features">الخصائص والمميزات</a><a href="#pricing">الباقات</a><a href="#download">التنزيل</a><a href="#support">خدمة العملاء</a><a href="#faq">الأسئلة الشائعة</a></div>
 </nav></div></header>
 
 <main class="wrap">
@@ -53,8 +53,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 </div>
 
 <section id="features">
-<h2>لماذا محاسب؟</h2>
-<p class="sub">منظومة واحدة من ثلاثة تطبيقات: محاسب لإدارة عملك، وخدمة عملاء محاسب لعملائك، وإدارة عملاء محاسب للمدير لاستقبال الاستفسارات وطلبات التراخيص واعتمادها.</p>
+<h2>خصائص ومميزات محاسب</h2>
+<p class="sub">كل خصائص النظام ومميزاته وأقسامه السبعة والعشرون في مكان واحد: منظومة من ثلاثة تطبيقات، محاسب لإدارة عملك، وخدمة عملاء محاسب لعملائك، وإدارة عملاء محاسب للمدير لاستقبال الاستفسارات وطلبات التراخيص واعتمادها.</p>
 <div class="grid">
 <div class="card"><div class="ico">📴</div><h3>يعمل دون إنترنت</h3><p>بياناتك على جهازك، والبيع والمحاسبة والمخزون تعمل أوفلاين بالكامل، فلا يتوقف عملك بانقطاع الشبكة.</p></div>
 <div class="card"><div class="ico">🔗</div><h3>مزامنة محلية LAN</h3><p>اربط أجهزة الموظفين بجهاز المدير داخل المحل عبر الشبكة المحلية، مع خادم محلي مدمج ومزامنة للبيانات والصلاحيات.</p></div>
@@ -69,11 +69,8 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 <div class="card"><div class="ico">🔄</div><h3>تحديثات من داخل التطبيق</h3><p>تصلك التحديثات وروابطها في قسم خدمة العملاء والتحديثات، والتوقيع ثابت فتثبت النسخ الجديدة فوق القديمة مع بقاء البيانات.</p></div>
 <div class="card"><div class="ico">🌐</div><h3>عربي بالكامل</h3><p>واجهة عربية RTL مصممة للمستخدم العربي، بأسماء أقسام واضحة وأرقام ومبالغ بالريال.</p></div>
 </div>
-</section>
-
-<section id="sections">
-<h2>أقسام النظام السبعة والعشرون</h2>
-<p class="sub">كل قسم موزع على الباقات: المجاني للأساسيات، والأساسي للتشغيل اليومي، والاحترافي والمؤسسي لكل الأقسام، والمؤسسي بحدود غير محدودة.</p>
+<h2 style="margin-top:52px">أقسام النظام السبعة والعشرون</h2>
+<p class="sub">شرح كل قسم من أقسام محاسب وما يقدّمه لعملك.</p>
 <div class="grid" id="sectionGrid"></div>
 </section>
 
@@ -99,6 +96,15 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 </div>
 </section>
 
+<section id="support">
+<h2>خدمة العملاء</h2>
+<p class="sub">للاستفسارات وطلبات التراخيص راسلنا واتساب أو اتصل بنا على أي من الرقمين، أو أرسل من تطبيق خدمة العملاء ويصلك الرد في شاشته نفسها.</p>
+<div class="grid">
+<div class="card" style="text-align:center"><div class="ico">🇾🇪</div><h3>رقمنا اليمني</h3><p dir="ltr" style="font-size:24px;font-weight:900;color:var(--text)">+967 779 131 714</p><div class="cta" style="margin-top:16px"><a class="btn wa" href="https://wa.me/967779131714?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%AD%D8%A7%D8%B3%D8%A8">مراسلة واتساب</a><a class="btn" href="tel:+967779131714">اتصال</a></div></div>
+<div class="card" style="text-align:center"><div class="ico">📞</div><h3>رقمنا الثاني</h3><p dir="ltr" style="font-size:24px;font-weight:900;color:var(--text)">771551669</p><div class="cta" style="margin-top:16px"><a class="btn wa" href="https://wa.me/967771551669?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%AD%D8%A7%D8%B3%D8%A8">مراسلة واتساب</a><a class="btn" href="tel:+967771551669">اتصال</a></div></div>
+</div>
+</section>
+
 <section id="faq">
 <h2>الأسئلة الشائعة</h2>
 <details><summary>هل يعمل محاسب دون إنترنت؟</summary><p>نعم، المحاسبة والبيع والمخزون والتراخيص تعمل أوفلاين بالكامل. الإنترنت يلزم فقط لخدمة العملاء الأونلاين والتحديثات.</p></details>
@@ -120,7 +126,7 @@ footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);text-a
 </div>
 </div></section>
 </main>
-<footer><div class="wrap">محاسب ERP — نظام المحاسبة وإدارة الأعمال • للاستفسار وطلبات التراخيص: واتساب 967779131714+</div></footer>
+<footer><div class="wrap">محاسب ERP — نظام المحاسبة وإدارة الأعمال • للاستفسار وطلبات التراخيص: واتساب 967779131714+ أو 771551669</div></footer>
 <script>
 const sections=[
 ["الرئيسية ولوحة التحكم","ملخص عملك اليومي ومؤشراته في شاشة واحدة.","free"],
@@ -150,8 +156,7 @@ const sections=[
 ["متجري الإلكتروني","متجرك الإلكتروني وطلباته وربطه بمخزونك.","pro"],
 ["إدارة الأجهزة المرتبطة","أجهزة موظفيك المرتبطة ومزامنتها المحلية LAN.","pro"],
 ["الفروع والضرائب والعملات","فروعك وضرائبك وعملاتك وأسعار صرفها.","pro"]];
-const names={free:"ضمن المجاني",basic:"من الأساسي",pro:"من الاحترافي"};
-document.getElementById('sectionGrid').innerHTML=sections.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p><span class="tag ${s[2]}">${names[s[2]]}</span></div>`).join('');
+document.getElementById('sectionGrid').innerHTML=sections.map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
 </script>
 </body>
 </html>
