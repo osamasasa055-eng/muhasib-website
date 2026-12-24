@@ -43,6 +43,11 @@
 #gBtn{display:flex;justify-content:center;margin:20px 0 6px;min-height:44px}
 #gMsg{min-height:1.5em;font-size:13.5px;color:#FB7185}
 .g-wa{display:inline-block;margin-top:8px;font-size:14px;color:var(--accent);font-weight:600}
+.g-alt{margin-top:18px;padding-top:16px;border-top:1px solid var(--line-2)}
+.g-alt p{margin:0 0 12px;font-size:13.5px}
+.g-alt input{width:100%;box-sizing:border-box;margin:0 0 10px;padding:12px 14px;border-radius:14px;border:1px solid var(--line-2);background:transparent;color:var(--text);font:inherit;font-size:14px;text-align:start}
+.g-alt input:focus{outline:2px solid var(--accent);border-color:transparent}
+.g-manual{width:100%;padding:13px;border:0;border-radius:999px;background:var(--accent);color:#0a1405;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
 .g-close{margin-top:14px}
 .gate-note{display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:9px 15px;border:1px solid var(--line-2);border-radius:999px;font-size:13.5px;color:var(--text-2);background:color-mix(in srgb,var(--panel) 65%,transparent)}
 .gate-note svg{width:15px;height:15px;color:var(--accent);flex:none}
@@ -1039,6 +1044,10 @@ window.__EN={"brand.sub": "Accounting & business management", "nav.features": "F
 <h3 id="gTitle">سجّل باستخدام Google قبل التنزيل</h3>
 <p id="gBody">التنزيل لا يتم إلا بعد تسجيل الدخول بحساب Google، لحماية روابط التنزيل ومعرفة عملائنا. سيبدأ التنزيل مباشرة بعد التسجيل.</p>
 <div id="gBtn"></div><div id="gMsg" role="alert"></div>
+<div class="g-alt"><p id="gAltText">إذا ظهر «تم حظر إمكانية الوصول» من Google، سجّل ببياناتك وسيبدأ التنزيل مباشرة:</p>
+<input id="mName" type="text" autocomplete="name" placeholder="الاسم">
+<input id="mContact" type="text" autocomplete="tel" inputmode="tel" placeholder="رقم واتساب أو البريد الإلكتروني">
+<button class="g-manual" id="mGo" type="button">تسجيل وبدء التنزيل</button></div>
 <a class="g-wa" id="gWa" href="https://wa.me/967779131714?text=%D9%85%D8%B1%D8%AD%D8%A8%D9%8B%D8%A7%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%86%D8%B8%D8%A7%D9%85%20%D9%85%D8%AD%D8%A7%D8%B3%D8%A8" rel="noopener">تعذّر التسجيل؟ راسلنا واتساب</a><br>
 <button class="auth-btn g-close" id="gClose" type="button">إلغاء</button>
 </div></div>
@@ -1062,14 +1071,15 @@ function render(){var u=user(),b=$('authBox');document.body.classList.toggle('si
   $('gOut').onclick=function(){localStorage.removeItem('muhasib_google_user');if(window.google&&google.accounts)google.accounts.id.disableAutoSelect();render()};}
  else{b.innerHTML='<button class="g-btn" id="gIn" type="button" aria-label="'+T[lang()].login+'"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg><span class="g-full">'+T[lang()].login+'</span><span class="g-short">Google</span></button>';
   $('gIn').onclick=function(){openModal(null)};}}
-function texts(){var x=T[lang()];$('gTitle').textContent=x.title;$('gBody').textContent=x.body;$('gClose').textContent=x.cancel;$('gWa').textContent=x.wa;render()}
+function texts(){var x=T[lang()];$('gTitle').textContent=x.title;$('gBody').textContent=x.body;$('gClose').textContent=x.cancel;$('gWa').textContent=x.wa;var en=lang()==='en';$('gAltText').textContent=en?'If Google shows “Access blocked”, register with your details and the download starts immediately:':'إذا ظهر «تم حظر إمكانية الوصول» من Google، سجّل ببياناتك وسيبدأ التنزيل مباشرة:';$('mName').placeholder=en?'Name':'الاسم';$('mContact').placeholder=en?'WhatsApp number or email':'رقم واتساب أو البريد الإلكتروني';$('mGo').textContent=en?'Register and start download':'تسجيل وبدء التنزيل';render()}
 function openModal(which){pending=which;texts();$('gMsg').textContent='';$('gModal').classList.add('open');initGIS();$('gClose').focus()}
 function closeModal(){$('gModal').classList.remove('open')}
 $('gClose').onclick=closeModal;
 $('gModal').addEventListener('click',function(e){if(e.target.id==='gModal')closeModal()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
 function decodeJwt(tk){var p=tk.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');return JSON.parse(decodeURIComponent(escape(atob(p))))}
-function logDownload(u,which){try{fetch('https://muhasib-online-proxy.fra.appwrite.run/api/online/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customerName:u.name||u.email,phone:u.email,subject:'تنزيل من الموقع',message:'سجل دخول Google ونزّل: '+NAMES[which]+' | البريد: '+u.email+' | الوقت: '+new Date().toISOString()})}).catch(function(){})}catch(e){}}
+function logDownload(u,which){try{fetch('https://muhasib-online-proxy.fra.appwrite.run/api/online/inquiries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({customerName:u.name||u.email,phone:u.email,subject:'تنزيل من الموقع',message:'سجل '+(u.manual?'ببياناته (بديل حظر Google)':'دخول Google')+' ونزّل: '+NAMES[which]+' | التواصل: '+u.email+' | الوقت: '+new Date().toISOString()})}).catch(function(){})}catch(e){}}
+$('mGo').onclick=function(){var n=$('mName').value.trim(),c=$('mContact').value.trim();if(n.length<2||(c.indexOf('@')<0&&c.replace(/\D/g,'').length<7)){$('gMsg').textContent=lang()==='en'?'Enter your name and a valid WhatsApp number or email.':'أدخل الاسم ورقم واتساب صحيحًا أو بريدًا إلكترونيًا.';return}var u={name:n,email:c,manual:true,at:Date.now()};localStorage.setItem('muhasib_google_user',JSON.stringify(u));closeModal();render();if(pending)startDownload(pending);pending=null};
 function startDownload(which){var u=user();if(!u||!DL[which])return;logDownload(u,which);var a=document.createElement('a');a.href=atob(DL[which]);a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}
 function onCred(r){try{var c=decodeJwt(r.credential);var u={name:c.name,email:c.email,picture:c.picture,sub:c.sub,at:Date.now()};localStorage.setItem('muhasib_google_user',JSON.stringify(u));closeModal();render();if(pending)startDownload(pending);pending=null}catch(e){$('gMsg').textContent=T[lang()].fail}}
 function initGIS(){if(gisReady&&window.google){google.accounts.id.renderButton($('gBtn'),{theme:'filled_black',size:'large',shape:'pill',text:'signin_with',locale:lang()});return}
