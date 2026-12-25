@@ -413,11 +413,20 @@ html.light .nav-links.open{background:#F7F9F2}
 }
 @media(max-width:760px){
   body{font-size:16px}
-  .nav{gap:8px}
+  header .wrap{padding-inline:14px}
+  .nav{gap:6px;height:64px}
   .nav-tools .btn{display:none}
-  .nav-tools{margin-inline-start:auto;gap:6px}
-  .brand img{width:38px;height:38px}
-  .brand-txt b{font-size:17px}
+  .nav-tools{margin-inline-start:auto;gap:2px;flex:0 0 auto}
+  .brand{gap:8px;min-width:0}
+  .brand img{width:35px;height:35px}
+  .brand-txt b{font-size:16.5px;white-space:nowrap}
+  .auth-box{gap:0}
+  .auth-user{display:none}
+  .auth-btn{padding:7px 11px;font-size:13px}
+  .g-btn{height:36px;padding:0 10px;gap:6px}
+  .icon-btn{width:36px;height:36px;border-color:transparent;background:transparent;border-radius:10px}
+  .lang-btn{width:auto;padding:0 7px}
+  .nav-links.open{top:64px}
   section{padding:64px 0}
   .wrap{padding-inline:16px}
   .hero h1{font-size:clamp(30px,8.6vw,42px)}
@@ -444,6 +453,11 @@ html.light .nav-links.open{background:#F7F9F2}
   .wa-float{width:48px;height:48px;bottom:16px;inset-inline-end:16px}
 }
 @media(max-width:400px){
+  header .wrap{padding-inline:12px}
+  .brand img{width:33px;height:33px}
+  .brand-txt b{font-size:15.5px}
+  .auth-btn{padding:6px 9px}
+  .icon-btn{width:34px;height:34px}
   .hero .meta .chip{font-size:12px;padding:6px 11px}
   .plan{padding:22px 18px}
 }
